@@ -14,9 +14,6 @@ HERE = pathlib.Path(__file__).parent
 
 
 def _read(file: str) -> str:
-    """
-    Read the file.
-    """
     return (HERE / file).read_text("utf-8")
 
 
@@ -24,6 +21,7 @@ def solution(use_sample: bool) -> list:
     """
     Solve the day {{ day }} problem!
     """
+
     file = HERE / ("sample.data" if use_sample else "input.data")
     read_input(file)
 
