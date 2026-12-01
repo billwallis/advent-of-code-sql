@@ -1,8 +1,4 @@
-"""
-Tests for the Advent of Code solutions.
-"""
-
-from typing import Any, TypeAlias
+from typing import Any
 
 import pytest
 import yaml

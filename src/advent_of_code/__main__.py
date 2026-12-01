@@ -13,7 +13,6 @@ from typing import Any
 
 import arguably
 
-from advent_of_code import meta
 from advent_of_code.constants import PROJECT_ROOT, SOLUTIONS_ROOT
 
 
@@ -98,18 +97,6 @@ def __root__(
             print_all,
             use_sample,
         )
-
-
-@arguably.command
-def create(
-    *,
-    year: int | None = None,
-    day: int | None = None,
-) -> None:
-    """
-    Create the daily files.
-    """
-    meta.create_files(*_parse_year_and_day(year, day))
 
 
 if __name__ == "__main__":
