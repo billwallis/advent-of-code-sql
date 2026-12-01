@@ -620,3 +620,11 @@ solutions:
       part-2:
         sample:
         actual:
+  year-2026:
+    day-01:
+      part-1:
+        sample: 186276
+        actual: 30132480
+      part-2:
+        sample: 193050
+        actual: 13971330
