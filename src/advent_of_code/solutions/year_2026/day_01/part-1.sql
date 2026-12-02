@@ -15,4 +15,3 @@ from (
     limit 3
 )
 select product(id)
-;
