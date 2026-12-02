@@ -628,3 +628,10 @@ solutions:
       part-2:
         sample: 193050
         actual: 13971330
+    day-02:
+      part-1:
+        sample: 16
+        actual: 3577
+      part-2:
+        sample: 25
+        actual: 5947
