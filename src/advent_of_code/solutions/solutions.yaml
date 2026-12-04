@@ -635,3 +635,10 @@ solutions:
       part-2:
         sample: 25
         actual: 5947
+    day-03:
+      part-1:
+        sample: 5
+        actual: 374
+      part-2:
+        sample: 6
+        actual: 1920
