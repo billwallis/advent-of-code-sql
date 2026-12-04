@@ -642,3 +642,10 @@ solutions:
       part-2:
         sample: 6
         actual: 1920
+    day-04:
+      part-1:
+        sample: 16
+        actual: 7823
+      part-2:
+        sample: 16
+        actual:
