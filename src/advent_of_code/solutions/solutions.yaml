@@ -649,3 +649,10 @@ solutions:
       part-2:
         sample: 16
         actual: 1803
+    day-05:
+      part-1:
+        sample: 4268
+        actual: 24395
+      part-2:
+        sample: 35332647
+        actual: 41656435
