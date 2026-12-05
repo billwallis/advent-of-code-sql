@@ -1,5 +1,4 @@
--- Doesn't complete for my input :sob:
-with recursive
+with
 
 input(content) as (
     select content.rtrim(e'\n')
@@ -13,34 +12,64 @@ barcode as (
     )
     select
         barcode,
-        replace(barcode, '?', '_') as pattern,
         len(barcode) as barcode_len,
 ),
 
-colours(colour) as (
-    select unnest(['r', 'o', 'y', 'g', 'b', 'v'])
-),
+solutions as (
+    from barcode, generate_series(1, barcode_len) as gs(i)
+    select
+        gs.i,
+        barcode.barcode,
+        barcode.barcode_len,
+        (
+            with recursive
 
-parts(pattern, i, repeated) as (
-        select
-            colour,
-            1,
-            repeat(colour, barcode.barcode_len),
-        from colours
-            cross join barcode
-    union all
-        select
-            parts.pattern || colours.colour as _pattern,
-            parts.i + 1 as _i,
-            left(repeat(_pattern, ceil(barcode.barcode_len / _i)::int), barcode.barcode_len) as _repeated,
-        from parts
-            cross join barcode
-            cross join colours
-        where 1=1
-            and parts.i <= barcode.barcode_len
-            and _pattern like left(barcode.pattern, _i)
-        qualify 0 = count_if(_repeated ilike barcode.pattern) over ()
+            parts as (
+                from (
+                    select
+                        barcode,
+                        barcode_len,
+                        gs.i::int as chunk_size,
+                        ceil(barcode_len / chunk_size)::int as total_chunks,
+                    from barcode
+                )
+                    cross join generate_series(1, barcode_len, chunk_size) as gs(n)
+                select
+                    barcode,
+                    chunk_size,
+                    total_chunks,
+                    gs.n,
+                    row_number() over (order by gs.n) as id,
+                    rpad(substring(barcode, gs.n, chunk_size), chunk_size, '?') as part,
+                order by n
+            ),
+
+            enumerate as (
+                    select part, id, true as match
+                    from parts where id = 1
+                union all
+                    select
+                        parts.part,
+                        parts.id,
+                        (
+                            select min(m)
+                            from (
+                                select
+                                    unnest(split(enumerate.part, '')) as _l,
+                                    unnest(split(parts.part, '')) as _r,
+                                    (_l = '?' or _r = '?' or _l = _r) as m,
+                            )
+                        )
+                    from enumerate
+                        inner join parts
+                            on enumerate.id + 1 = parts.id
+            )
+
+            select min(match)
+            from enumerate
+        ) as is_solution
 )
 
-select 1 + max(i)
-from parts
+select min(i)
+from solutions
+where is_solution
