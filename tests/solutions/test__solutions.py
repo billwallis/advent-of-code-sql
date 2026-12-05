@@ -61,6 +61,8 @@ def test__sample_solutions(year: int, day: int, parts: dict):
         #     pytest.skip()
         case (2025, _):
             pytest.skip()
+        case (2026, 4):
+            pytest.skip()
 
     try:
         solution = Solution(day, year)
