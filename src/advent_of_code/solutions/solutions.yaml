@@ -656,3 +656,10 @@ solutions:
       part-2:
         sample: 35332647
         actual: 41656435
+    day-06:
+      part-1:
+        sample: 6
+        actual: 1330
+      part-2:
+        sample: 12,22
+        actual:
