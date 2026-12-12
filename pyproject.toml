@@ -18,7 +18,7 @@ license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 requires-python = ">=3.13"
 dependencies = [
-    "advent-of-code-templater @ git+https://github.com/billwallis/advent-of-code-templater@main",  # TODO: pin to a version once released
+    "advent-of-code-templater @ git+https://github.com/billwallis/advent-of-code-templater@v0.0.1",
     "arguably>=1.0.0",
     "duckdb>=1.4.0",
     "jinja2>=3.1.4",
